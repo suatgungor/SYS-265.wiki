@@ -1,0 +1,34 @@
+Environment Configuration Notes
+Lab Setup Summary
+Primary Objectives:
+Configure and verify a Windows Active Directory environment.
+Set up DNS Forward & Reverse Lookup Zones.
+Join workstations and servers to the domain.
+Configure Group Policy (GPOs) for domain security.
+Document findings and troubleshooting steps.
+
+Active Directory & DNS Setup
+Installed Active Directory Domain Services (AD DS) on AD01.
+Configured suat.local as the Active Directory domain.
+Created Forward Lookup Zone (suat.local).
+Created Reverse Lookup Zone (5.0.10.in-addr.arpa).
+Verified A and PTR records using nslookup.
+Workstation & Server Integration
+Configured MGMT01 & WKS01 to use AD01 (10.0.5.5) as DNS.
+Successfully joined WKS01 to the domain (suat.local).
+Verified with whoami and systeminfo | findstr /B "Domain".
+Group Policy (GPO) Implementation
+Created a Workstation Security Policy GPO in Group Policy Management.
+Enforced security settings:
+Disabled local administrator account.
+Configured NTLMv2 authentication.
+Enabled interactive logon security messages.
+Applied GPOs with gpupdate /force on WKS01.
+Troubleshooting & Debugging
+Encountered missing PTR records, manually added via PowerShell.
+Encountered DNS resolution issues, fixed by ensuring 10.0.5.5 was the only DNS server.
+Restarted DNS services to apply updates:
+
+
+net stop dns
+net start DNS
