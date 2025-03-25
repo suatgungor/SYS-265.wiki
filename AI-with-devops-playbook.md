@@ -1,4 +1,4 @@
-- name: Spring Break Ansible Lab
+  - name: Spring Break Ansible Lab
   hosts: all
   become: yes
   vars:
